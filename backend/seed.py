@@ -206,10 +206,6 @@ def seed():
 
         db.commit()
         print("Seed complete.")
-        print("Demo accounts:")
-        print("  Admin:   admin@campuspass.demo / admin123")
-        print("  Student: student1@campuspass.demo / student123")
-        print("  Vendor:  vendor1@campuspass.demo / vendor123")
     finally:
         db.close()
 

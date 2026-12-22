@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 30
     refresh_token_expire_days: int = 7
     database_url: str = "sqlite:///./campuspass.db"
-    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000,https://splendid-caramel-941d90.netlify.app"
     swiggy_mock_mode: bool = True
     swiggy_food_mcp_url: str = "https://mcp.swiggy.com/food"
     swiggy_client_id: str = ""

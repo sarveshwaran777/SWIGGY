@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: campuspass-api
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://splendid-caramel-941d90.netlify.app,http://localhost:3000,http://127.0.0.1:3000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: campuspass-db
+          property: connectionString
+
+databases:
+  - name: campuspass-db
+    databaseName: campuspass
+    user: campuspass
+    plan: free
+    region: oregon
