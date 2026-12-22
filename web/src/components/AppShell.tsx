@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { apiFetch, formatPaise } from "@/lib/api";
 import { Bell, BellRing, ChefHat, Clock, Compass, Home, LogOut, Menu, Phone, ShoppingBag, Store, User as UserIcon, Users, X } from "lucide-react";
@@ -63,6 +64,7 @@ type VendorMeta = { id: string; name: string; is_approved: boolean };
 
 export function AppShell({ children, title, subtitle, action }: { children: React.ReactNode; title?: string; subtitle?: string; action?: React.ReactNode }) {
   const { user, logout } = useAuth();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [unread, setUnread] = useState(0);
   const [newOrders, setNewOrders] = useState(0);
@@ -177,25 +179,25 @@ export function AppShell({ children, title, subtitle, action }: { children: Reac
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="sticky top-0 z-30 border-b border-gray-100 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-3">
-            <button className="lg:hidden btn-ghost p-2" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X size={20} /> : <Menu size={20} />}</button>
-            <Link href={isVendor ? "/vendor" : "/"} className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-white font-bold shadow-sm">C</div>
-              <div>
-                <div className="text-base font-semibold leading-tight text-ink">CampusPass</div>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <button className="lg:hidden btn-ghost shrink-0 p-2" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X size={20} /> : <Menu size={20} />}</button>
+            <Link href={isVendor ? "/vendor" : "/"} className="flex min-w-0 items-center gap-2">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand text-white font-bold shadow-sm">C</div>
+              <div className="min-w-0">
+                <div className="text-base font-semibold leading-tight text-ink truncate">CampusPass</div>
                 <div className="hidden text-[11px] text-gray-500 xl:block">Your Campus Food. Your Choice.</div>
               </div>
             </Link>
             {isVendor && vendorMeta && (
-              <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700 border border-brand-100">
-                <Store size={13} /> {vendorMeta.name}
+              <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700 border border-brand-100 truncate max-w-[200px]">
+                <Store size={13} className="shrink-0" /> <span className="truncate">{vendorMeta.name}</span>
               </span>
             )}
           </div>
           <nav className="hidden items-center gap-1 lg:flex">
             {nav.map((n) => (
-              <Link key={n.href} href={n.href} className="relative rounded-lg px-3 py-2 text-sm text-gray-600 hover:bg-brand-50 hover:text-brand">
+              <Link key={n.href} href={n.href} className={`relative rounded-lg px-3 py-2 text-sm transition-colors ${pathname === n.href ? "bg-brand-50 font-medium text-brand-700" : "text-gray-600 hover:bg-brand-50 hover:text-brand"}`}>
                 {n.label}
                 {badgeFor(n.href) > 0 && (
                   <span className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white alert-ring">{badgeFor(n.href)}</span>
@@ -203,7 +205,7 @@ export function AppShell({ children, title, subtitle, action }: { children: Reac
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             {user && (
               <>
                 <Link href="/notifications" className="btn-ghost relative p-2" aria-label="Notifications">
@@ -219,6 +221,20 @@ export function AppShell({ children, title, subtitle, action }: { children: Reac
             )}
           </div>
         </div>
+        {user && (user.role === "vendor" || user.role === "admin") && (
+          <div className="flex items-center gap-1.5 overflow-x-auto border-t border-gray-100 bg-gray-50/70 px-4 py-2 lg:hidden">
+            {nav.map((n) => (
+              <Link
+                key={n.href}
+                href={n.href}
+                className={`relative shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors ${pathname === n.href ? "bg-brand text-white" : "bg-white border border-gray-200 text-gray-700"}`}
+              >
+                {n.label}
+                {badgeFor(n.href) > 0 && <span className="ml-1 rounded-full bg-red-500 px-1.5 text-[10px] text-white">{badgeFor(n.href)}</span>}
+              </Link>
+            ))}
+          </div>
+        )}
         {open && (
           <div className="border-t border-gray-100 bg-white px-4 py-3 lg:hidden">
             {isVendor && vendorMeta && (
@@ -228,7 +244,7 @@ export function AppShell({ children, title, subtitle, action }: { children: Reac
             )}
             <div className="flex flex-col gap-1">
               {nav.map((n) => (
-                <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-brand-50">
+                <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm ${pathname === n.href ? "bg-brand-50 font-medium text-brand-700" : "text-gray-700 hover:bg-brand-50"}`}>
                   {n.label}
                   {badgeFor(n.href) > 0 && <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">{badgeFor(n.href)} new</span>}
                 </Link>
@@ -237,38 +253,41 @@ export function AppShell({ children, title, subtitle, action }: { children: Reac
           </div>
         )}
       </header>
-      <main className={`mx-auto max-w-7xl px-4 py-6 ${user?.role === "student" ? "pb-24 lg:pb-6" : ""}`}>
+      <main className={`mx-auto max-w-7xl px-4 py-5 sm:py-6 ${user?.role === "student" ? "pb-24 lg:pb-6" : ""}`}>
         {(title || action) && (
-          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              {title && <h1 className="text-2xl font-semibold text-ink">{title}</h1>}
-              {subtitle && <p className="mt-0.5 text-sm text-gray-500">{subtitle}</p>}
+          <div className="mb-5 sm:mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              {title && <h1 className="text-xl sm:text-2xl font-semibold text-ink break-words">{title}</h1>}
+              {subtitle && <p className="mt-0.5 text-xs sm:text-sm text-gray-500">{subtitle}</p>}
             </div>
-            {action}
+            {action && <div className="flex flex-wrap items-center gap-2 shrink-0">{action}</div>}
           </div>
         )}
         {children}
       </main>
 
       {user?.role === "student" && (
-        <nav className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 border-t border-gray-200 bg-white/95 backdrop-blur lg:hidden" aria-label="Student navigation">
+        <nav className="fixed bottom-0 left-0 right-0 z-30 grid grid-cols-5 border-t border-gray-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Student navigation">
           {[
             { href: "/dashboard", label: "Home", icon: Home },
             { href: "/vendors", label: "Discover", icon: Compass },
             { href: "/orders", label: "Orders", icon: ShoppingBag },
             { href: "/groups", label: "Group", icon: Users },
             { href: "/profile", label: "Profile", icon: UserIcon },
-          ].map((item) => (
-            <Link key={item.href} href={item.href} className="flex flex-col items-center justify-center py-2 text-[11px] font-medium text-gray-600 hover:text-brand">
-              <item.icon size={18} />
-              <span className="mt-0.5">{item.label}</span>
-            </Link>
-          ))}
+          ].map((item) => {
+            const active = pathname === item.href || (item.href !== "/dashboard" && pathname?.startsWith(item.href));
+            return (
+              <Link key={item.href} href={item.href} className={`flex flex-col items-center justify-center py-2 text-[11px] font-medium ${active ? "text-brand font-semibold" : "text-gray-600 hover:text-brand"}`}>
+                <item.icon size={18} />
+                <span className="mt-0.5">{item.label}</span>
+              </Link>
+            );
+          })}
         </nav>
       )}
 
       {toast && (
-        <div className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm animate-pop">
+        <div className={`fixed left-4 right-4 sm:left-auto sm:right-4 z-50 sm:w-full sm:max-w-sm animate-pop ${user?.role === "student" ? "bottom-20 lg:bottom-4" : "bottom-4"}`}>
           <div className="overflow-hidden rounded-2xl border border-brand-100 bg-white shadow-orange">
             <div className="flex items-center gap-2 bg-gradient-to-r from-brand to-[#FF9A4D] px-4 py-2.5 text-sm font-semibold text-white">
               <BellRing size={16} className="animate-pulse" />

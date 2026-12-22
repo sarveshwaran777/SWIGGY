@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
-import { assetUrl } from "@/lib/api";
+import { FoodImage } from "@/components/FoodImage";
 import {
   ArrowRight, BarChart3, BellRing, ChefHat, ClipboardList, Clock3, GraduationCap, MessageSquare,
   PackageCheck, QrCode, Shield, Store, Users, UtensilsCrossed, Vote, Wallet,
@@ -41,12 +41,12 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       <header className="sticky top-0 z-30 border-b border-gray-100 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-lg font-bold text-white shadow-orange">C</div>
-            <div>
-              <div className="text-base font-bold leading-tight text-ink">CampusPass</div>
-              <div className="text-[11px] text-gray-500">Your Campus Food. Your Choice.</div>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3">
+          <Link href="/" className="flex min-w-0 items-center gap-2">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-base sm:text-lg font-bold text-white shadow-orange">C</div>
+            <div className="min-w-0">
+              <div className="text-base font-bold leading-tight text-ink truncate">CampusPass</div>
+              <div className="hidden text-[11px] text-gray-500 sm:block">Your Campus Food. Your Choice.</div>
             </div>
           </Link>
           <nav className="hidden items-center gap-6 text-sm text-gray-600 md:flex">
@@ -55,9 +55,9 @@ export default function Home() {
             <a href="#features" className="hover:text-brand">Features</a>
             <a href="#vendors" className="hover:text-brand">For vendors</a>
           </nav>
-          <div className="flex items-center gap-2">
-            <Link href="/login" className="btn-ghost">Log in</Link>
-            <Link href="/register" className="btn-primary">Get started</Link>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Link href="/login" className="btn-ghost px-3 py-2 text-xs sm:px-4 sm:py-2.5 sm:text-sm whitespace-nowrap">Log in</Link>
+            <Link href="/register" className="btn-primary px-3 py-2 text-xs sm:px-4 sm:py-2.5 sm:text-sm whitespace-nowrap">Get started</Link>
           </div>
         </div>
       </header>
@@ -66,33 +66,33 @@ export default function Home() {
       <section className="relative overflow-hidden bg-gradient-to-br from-brand via-[#FF8B2C] to-[#FFA24D]">
         <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/10" />
         <div className="pointer-events-none absolute -bottom-32 right-1/4 h-80 w-80 rounded-full bg-white/10" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
+        <div className="relative mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:py-14 lg:grid-cols-2 lg:items-center lg:gap-10 lg:py-20">
           <div className="text-white">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-sm font-medium">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs sm:text-sm font-medium">
               <UtensilsCrossed size={15} /> Smart campus food ecosystem
             </div>
-            <h1 className="mt-5 text-4xl font-bold leading-tight sm:text-5xl">
+            <h1 className="mt-4 sm:mt-5 text-3xl font-bold leading-tight sm:text-5xl">
               Campus food, <br className="hidden sm:block" /> without the queue.
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-white/90">
+            <p className="mt-4 sm:mt-5 max-w-xl text-base sm:text-lg text-white/90">
               Order from your college canteens, track every step as the vendor accepts and prepares your food, and pick it up with your token — all in one place.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/register" className="btn bg-white px-5 py-3 font-semibold text-brand-700 shadow-lg hover:bg-brand-50">
+            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+              <Link href="/register" className="btn bg-white px-5 py-3 font-semibold text-brand-700 shadow-lg hover:bg-brand-50 w-full sm:w-auto">
                 Order now <ArrowRight size={16} />
               </Link>
-              <Link href="/register" className="btn border border-white/60 bg-white/10 px-5 py-3 font-semibold text-white hover:bg-white/20">
+              <Link href="/register" className="btn border border-white/60 bg-white/10 px-5 py-3 font-semibold text-white hover:bg-white/20 w-full sm:w-auto">
                 <Store size={16} /> Partner as a vendor
               </Link>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/90">
+            <div className="mt-6 sm:mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm text-white/90">
               <span className="flex items-center gap-1.5"><CheckDot /> Live order alerts for vendors</span>
               <span className="flex items-center gap-1.5"><CheckDot /> 50% cancellation policy</span>
-              <span className="flex items-center gap-1.5"><CheckDot /> Campus-scoped & role-based</span>
+              <span className="flex items-center gap-1.5"><CheckDot /> Campus-scoped &amp; role-based</span>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+          <div className="relative mx-auto w-full max-w-md lg:max-w-lg pb-0 lg:pb-8">
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {[
                 { img: "idli.jpg", name: "Idli Sambar", meta: "Campus Canteen · ₹40" },
@@ -100,34 +100,36 @@ export default function Home() {
                 { img: "cold_coffee.jpg", name: "Cold Coffee", meta: "Snack Shack · ₹50" },
                 { img: "samosa.jpg", name: "Samosa", meta: "Snack Shack · ₹30" },
               ].map((d, i) => (
-                <div key={d.img} className={`overflow-hidden rounded-2xl border-4 border-white/70 bg-white shadow-xl ${i % 2 === 1 ? "translate-y-6" : ""}`}>
-                  <img src={assetUrl(`/uploads/seed/${d.img}`)} alt={d.name} className="h-28 w-full object-cover sm:h-36" />
+                <div key={d.img} className={`overflow-hidden rounded-2xl border-2 sm:border-4 border-white/70 bg-white shadow-xl ${i % 2 === 1 ? "sm:translate-y-4 lg:translate-y-6" : ""}`}>
+                  <div className="h-28 w-full overflow-hidden sm:h-36">
+                    <FoodImage src={`/uploads/seed/${d.img}`} alt={d.name} className="h-full w-full object-cover" />
+                  </div>
                   <div className="p-2.5">
-                    <div className="text-sm font-semibold text-ink">{d.name}</div>
-                    <div className="text-[11px] text-gray-500">{d.meta}</div>
+                    <div className="text-xs sm:text-sm font-semibold text-ink truncate">{d.name}</div>
+                    <div className="text-[11px] text-gray-500 truncate">{d.meta}</div>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="absolute -bottom-8 left-1/2 w-[88%] -translate-x-1/2 rounded-2xl border border-brand-100 bg-white p-3.5 shadow-orange sm:-bottom-10">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full bg-green-100 text-green-700"><PackageCheck size={18} /></div>
-                  <div>
-                    <div className="text-sm font-semibold text-ink">Order ready for pickup!</div>
-                    <div className="text-[11px] text-gray-500">Chai Point · Token 4F2A9C</div>
+            <div className="mt-4 lg:mt-0 lg:absolute lg:-bottom-4 lg:left-1/2 lg:w-[88%] lg:-translate-x-1/2 rounded-2xl border border-brand-100 bg-white p-3.5 shadow-orange">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700"><PackageCheck size={18} /></div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-ink truncate">Order ready for pickup!</div>
+                    <div className="text-[11px] text-gray-500 truncate">Chai Point · Token 4F2A9C</div>
                   </div>
                 </div>
-                <span className="badge bg-green-50 text-green-700">Ready</span>
+                <span className="badge shrink-0 bg-green-50 text-green-700">Ready</span>
               </div>
             </div>
           </div>
         </div>
-        <div className="h-10 lg:h-12" />
+        <div className="hidden h-6 lg:block" />
       </section>
 
       {/* 3 Portals: Student, Vendor, Admin */}
-      <section id="portals" className="mx-auto max-w-7xl px-4 pt-20 pb-6">
+      <section id="portals" className="mx-auto max-w-7xl px-4 pt-12 pb-6 sm:pt-20">
         <div className="text-center">
           <div className="text-sm font-semibold uppercase tracking-wide text-brand">Three Campus Roles</div>
           <h2 className="mt-2 text-3xl font-bold text-ink">Built strictly for Students, Vendors &amp; College Admins</h2>

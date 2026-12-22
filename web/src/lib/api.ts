@@ -1,11 +1,13 @@
 export const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000/api/v1";
 export const API_ORIGIN = API_BASE.replace(/\/api\/v1\/?$/, "");
 
-/** Resolve a backend-served relative asset path (e.g. /uploads/x.jpg) to a full URL. */
+/** Resolve a relative asset path (serving bundled /uploads/seed/* from web origin directly). */
 export function assetUrl(path?: string | null) {
   if (!path) return "";
   if (/^(https?:)?\/\//i.test(path) || path.startsWith("data:") || path.startsWith("blob:")) return path;
-  return `${API_ORIGIN}${path.startsWith("/") ? "" : "/"}${path}`;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (normalized.startsWith("/uploads/seed/")) return normalized;
+  return `${API_ORIGIN}${normalized}`;
 }
 
 export type User = {

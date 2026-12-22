@@ -1,8 +1,9 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
+import { FoodImage } from "@/components/FoodImage";
 import { RequireAuth } from "@/components/RequireAuth";
-import { apiFetch, assetUrl, formatPaise } from "@/lib/api";
+import { apiFetch, formatPaise } from "@/lib/api";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 
@@ -99,7 +100,7 @@ export default function BudgetPage() {
           {items.map((i) => (
             <Link key={i.id} href={`/vendors/${i.vendor_id}`} className="card p-4 flex items-center gap-3 hover:border-brand-200">
               <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-gray-100">
-                {i.image_url ? <img src={assetUrl(i.image_url)} alt={i.name} className="h-full w-full object-cover" /> : null}
+                <FoodImage src={i.image_url} alt={i.name} />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="font-medium text-gray-900 truncate">{i.name}</div>

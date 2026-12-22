@@ -2,8 +2,9 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
+import { FoodImage } from "@/components/FoodImage";
 import { RequireAuth } from "@/components/RequireAuth";
-import { apiFetch, assetUrl, formatPaise } from "@/lib/api";
+import { apiFetch, formatPaise } from "@/lib/api";
 import { Search, Star, Timer } from "lucide-react";
 
 const CUISINES = ["All", "South Indian", "North Indian", "Biryani", "Chinese", "Fast Food", "Snacks", "Healthy", "Desserts", "Beverages"];
@@ -76,11 +77,7 @@ export default function VendorsPage() {
             {vendors.map((v) => (
               <Link key={v.id} href={`/vendors/${v.id}`} className="card overflow-hidden hover:border-brand-200 transition-colors">
                 <div className="relative h-36 w-full bg-gray-100">
-                  {v.image_url ? (
-                    <img src={assetUrl(v.image_url)} alt={v.name} className="h-full w-full object-cover" />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-brand-50 text-2xl font-bold text-brand">{v.name?.slice(0, 1)}</div>
-                  )}
+                  <FoodImage src={v.image_url} alt={v.name} fallbackText={v.name} />
                   <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-medium text-ink shadow-sm">
                     Campus Pickup
                   </span>

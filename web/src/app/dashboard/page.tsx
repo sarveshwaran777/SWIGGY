@@ -2,8 +2,9 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
+import { FoodImage } from "@/components/FoodImage";
 import { RequireAuth } from "@/components/RequireAuth";
-import { apiFetch, assetUrl, formatPaise, statusColor } from "@/lib/api";
+import { apiFetch, formatPaise, statusColor } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { UtensilsCrossed, Vote, MessageSquare, Clock3, Users, Wallet, Star, Timer } from "lucide-react";
 
@@ -163,11 +164,7 @@ export default function DashboardPage() {
             {menuItems.slice(0, 8).map((it: any) => (
               <Link key={it.id} href={`/vendors/${it.vendor_id}`} className="flex items-center gap-3 rounded-xl border border-gray-100 p-2.5 hover:border-brand-200 transition-colors">
                 <div className="h-14 w-16 shrink-0 overflow-hidden rounded-lg bg-gray-100">
-                  {it.image_url ? (
-                    <img src={assetUrl(it.image_url)} alt={it.name} className="h-full w-full object-cover" />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center text-xs text-gray-400">Food</div>
-                  )}
+                  <FoodImage src={it.image_url} alt={it.name} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="font-medium text-sm text-ink truncate">{it.name}</div>
@@ -195,7 +192,7 @@ export default function DashboardPage() {
                 <Link key={v.id} href={`/vendors/${v.id}`} className="flex items-center justify-between rounded-xl border border-gray-100 p-3 hover:border-brand-200">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-brand-50">
-                      {v.image_url ? <img src={assetUrl(v.image_url)} alt={v.name} className="h-full w-full object-cover" /> : null}
+                      <FoodImage src={v.image_url} alt={v.name} fallbackText={v.name} />
                     </div>
                     <div className="min-w-0">
                       <div className="font-medium text-ink truncate">{v.name}</div>

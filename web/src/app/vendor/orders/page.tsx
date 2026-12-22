@@ -213,7 +213,7 @@ export default function VendorOrdersPage() {
               {f.label}{f.key !== "all" && <span className="ml-1 opacity-70">({counts[f.key] || 0})</span>}
             </button>
           ))}
-          <div className="relative ml-auto min-w-[200px]">
+          <div className="relative w-full sm:w-auto sm:ml-auto sm:min-w-[220px]">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
               className="input py-1.5 pl-8 text-sm"

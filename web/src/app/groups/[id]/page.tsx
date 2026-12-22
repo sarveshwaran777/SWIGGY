@@ -114,9 +114,9 @@ export default function GroupDetailPage() {
                 <h2 className="font-semibold text-ink mb-3">Group items</h2>
                 <div className="space-y-2">
                   {data.items.map((i: any) => (
-                    <div key={i.id} className="flex items-center justify-between rounded-lg border border-gray-100 p-3 text-sm">
-                      <div><span className="font-medium">{i.item_name}</span> x{i.quantity} <span className="text-gray-500">• {i.user_name}</span></div>
-                      <div className="flex items-center gap-3"><span>{formatPaise(i.line_total_paise)}</span>{data.group.status === "open" && (i.user_id === user?.id || isLeader) && <button className="text-red-600 text-xs hover:underline" onClick={() => removeItem(i.id)}>Remove</button>}</div>
+                    <div key={i.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gray-100 p-3 text-sm">
+                      <div className="min-w-0 flex-1"><span className="font-medium">{i.item_name}</span> x{i.quantity} <span className="text-gray-500">• {i.user_name}</span></div>
+                      <div className="flex items-center gap-3 shrink-0"><span>{formatPaise(i.line_total_paise)}</span>{data.group.status === "open" && (i.user_id === user?.id || isLeader) && <button className="text-red-600 text-xs hover:underline" onClick={() => removeItem(i.id)}>Remove</button>}</div>
                     </div>
                   ))}
                   {data.items.length === 0 && <div className="text-sm text-gray-500">No items yet.</div>}

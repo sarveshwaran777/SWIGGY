@@ -1,10 +1,10 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/AppShell";
+import { FoodImage } from "@/components/FoodImage";
 import { RequireAuth } from "@/components/RequireAuth";
 import { StarRating } from "@/components/StarRating";
 import { apiFetch, assetUrl, statusColor } from "@/lib/api";
-import { UtensilsCrossed } from "lucide-react";
 
 const FILTERS = ["all", "pending", "reviewed", "resolved"];
 
@@ -65,13 +65,7 @@ export default function VendorFeedbackPage() {
               {dishes.map((d) => (
                 <div key={d.menu_item_id || d.item_name} className="flex items-start gap-3 rounded-xl border border-gray-100 p-3">
                   <div className="h-12 w-14 shrink-0 overflow-hidden rounded-lg bg-gray-100">
-                    {d.image_url ? (
-                      <img src={assetUrl(d.image_url)} alt={d.item_name} className="h-full w-full object-cover" />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-gray-400">
-                        <UtensilsCrossed size={15} />
-                      </div>
-                    )}
+                    <FoodImage src={d.image_url} alt={d.item_name} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="font-medium text-ink text-sm truncate">{d.item_name}</div>

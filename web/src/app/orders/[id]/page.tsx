@@ -94,18 +94,18 @@ export default function OrderDetailPage() {
                   </div>
                 ) : (
                   <div className="mt-6">
-                    <div className="flex items-center">
+                    <div className="flex items-start">
                       {steps.map((s, idx) => {
                         const cur = steps.indexOf(order.status);
                         const active = cur >= idx;
                         return (
-                          <div key={s} className="flex-1 flex items-center last:flex-none">
-                            <div className="flex flex-col items-center">
-                              <div className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold ${active ? "bg-brand text-white" : "bg-gray-100 text-gray-400"}`}>{idx + 1}</div>
-                              <div className={`mt-1 text-[11px] capitalize ${active ? "text-ink font-medium" : "text-gray-400"}`}>{s}</div>
-                              {active && order[timeField[s]] && <div className="text-[10px] text-gray-400">{new Date(order[timeField[s]]).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})}</div>}
+                          <div key={s} className="flex-1 min-w-0 flex items-center last:flex-none">
+                            <div className="flex flex-col items-center min-w-0">
+                              <div className={`flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full text-[11px] sm:text-xs font-semibold ${active ? "bg-brand text-white" : "bg-gray-100 text-gray-400"}`}>{idx + 1}</div>
+                              <div className={`mt-1 text-[10px] sm:text-[11px] capitalize truncate max-w-[54px] sm:max-w-none ${active ? "text-ink font-medium" : "text-gray-400"}`}>{s}</div>
+                              {active && order[timeField[s]] && <div className="hidden sm:block text-[10px] text-gray-400">{new Date(order[timeField[s]]).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})}</div>}
                             </div>
-                            {idx < steps.length - 1 && <div className={`mx-1 mb-5 h-0.5 flex-1 ${cur > idx ? "bg-brand" : "bg-gray-200"}`} />}
+                            {idx < steps.length - 1 && <div className={`mx-1 mt-3.5 sm:mt-4 h-0.5 flex-1 ${cur > idx ? "bg-brand" : "bg-gray-200"}`} />}
                           </div>
                         );
                       })}

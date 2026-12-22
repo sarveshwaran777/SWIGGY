@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppShell } from "@/components/AppShell";
+import { FoodImage } from "@/components/FoodImage";
 import { RequireAuth } from "@/components/RequireAuth";
 import { apiFetch, apiUpload, assetUrl, formatPaise } from "@/lib/api";
 import { Copy, ImagePlus, Loader2, Minus, Plus, Search, Store, Trash2 } from "lucide-react";
@@ -493,7 +494,7 @@ export default function VendorMenuPage() {
               {visibleItems.map((it) => (
                 <div key={it.id} className={`flex flex-col gap-3 rounded-xl border p-3.5 sm:flex-row sm:items-center ${!it.is_available || it.stock_qty <= 0 ? "border-gray-200 bg-gray-50/70" : "border-gray-100"}`}>
                   <div className="h-20 w-24 shrink-0 overflow-hidden rounded-lg bg-gray-100 relative">
-                    {it.image_url ? <img src={assetUrl(it.image_url)} alt={it.name} className="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center text-xs text-gray-400">No photo</div>}
+                    {it.image_url ? <FoodImage src={it.image_url} alt={it.name} /> : <div className="flex h-full w-full items-center justify-center text-xs text-gray-400">No photo</div>}
                     {uploadingId === it.id && <div className="absolute inset-0 bg-white/70 flex items-center justify-center"><Loader2 size={18} className="animate-spin text-brand" /></div>}
                   </div>
 

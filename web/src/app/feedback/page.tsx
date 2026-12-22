@@ -2,10 +2,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
+import { FoodImage } from "@/components/FoodImage";
 import { RequireAuth } from "@/components/RequireAuth";
 import { StarRating } from "@/components/StarRating";
 import { apiFetch, apiUpload, assetUrl, formatPaise, statusColor } from "@/lib/api";
-import { CheckCircle2, ClipboardList, RotateCcw, Sparkles, UtensilsCrossed } from "lucide-react";
+import { CheckCircle2, ClipboardList, RotateCcw, Sparkles } from "lucide-react";
 
 type PendingOrderItem = {
   id: string;
@@ -528,7 +529,7 @@ export default function FeedbackPage() {
                               </div>
                               <div className="text-xs text-gray-500 mt-0.5">Select one rating per row (1 = Poor, 5 = Excellent)</div>
                             </div>
-                            <table className="w-full min-w-[440px] text-sm">
+                            <table className="w-full min-w-[320px] text-sm">
                               <thead>
                                 <tr className="text-center text-xs text-gray-500 border-b border-gray-100">
                                   <th className="py-2 text-left font-medium">Aspect</th>
@@ -575,13 +576,7 @@ export default function FeedbackPage() {
                               <div key={it.id} className="card p-6 space-y-5">
                                 <div className="flex items-center gap-3 border-b border-gray-100 pb-4">
                                   <div className="h-14 w-16 shrink-0 overflow-hidden rounded-lg bg-gray-100">
-                                    {it.image_url ? (
-                                      <img src={assetUrl(it.image_url)} alt={it.item_name} className="h-full w-full object-cover" />
-                                    ) : (
-                                      <div className="flex h-full w-full items-center justify-center text-gray-400">
-                                        <UtensilsCrossed size={16} />
-                                      </div>
-                                    )}
+                                    <FoodImage src={it.image_url} alt={it.item_name} />
                                   </div>
                                   <div>
                                     <div className="font-semibold text-ink">

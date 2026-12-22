@@ -72,13 +72,13 @@ export default function PollsPage() {
                       const mine = p.my_votes?.includes(o.id);
                       return (
                         <div key={o.id} className="rounded-lg border border-gray-100 p-3">
-                          <div className="flex items-center justify-between gap-3">
-                            <div>
+                          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                            <div className="min-w-0">
                               <div className="font-medium text-gray-900">{o.label} {mine && <span className="text-xs text-brand font-semibold">(your vote)</span>}</div>
                               {o.description && <div className="text-xs text-gray-500">{o.description}</div>}
                             </div>
-                            <div className="flex items-center gap-3">
-                              <span className="text-sm text-gray-500">{o.vote_count} votes ({pct}%)</span>
+                            <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                              <span className="text-xs sm:text-sm text-gray-500">{o.vote_count} votes ({pct}%)</span>
                               {p.status === "open" && <button className="btn-secondary px-3 py-1.5" onClick={() => vote(p.id, o.id)}>{mine ? "Voted" : "Vote"}</button>}
                             </div>
                           </div>

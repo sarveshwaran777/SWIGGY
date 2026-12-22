@@ -3,8 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
 import { RequireAuth } from "@/components/RequireAuth";
+import { FoodImage } from "@/components/FoodImage";
 import { StarRating } from "@/components/StarRating";
-import { apiFetch, assetUrl, formatPaise } from "@/lib/api";
+import { apiFetch, formatPaise } from "@/lib/api";
 import { notifyOrdersChanged } from "@/lib/orderSound";
 import { Star, Timer } from "lucide-react";
 
@@ -60,11 +61,7 @@ export default function VendorDetailPage() {
           <div className="lg:col-span-2 space-y-4">
             <div className="card overflow-hidden">
               <div className="h-44 w-full bg-gray-100">
-                {vendor?.image_url ? (
-                  <img src={assetUrl(vendor.image_url)} alt={vendor?.name || "Vendor"} className="h-full w-full object-cover" />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-brand-50 text-4xl font-bold text-brand">{(vendor?.name || "V").slice(0, 1)}</div>
-                )}
+                <FoodImage src={vendor?.image_url} alt={vendor?.name || "Vendor"} fallbackText={vendor?.name || "V"} />
               </div>
               <div className="p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -90,35 +87,33 @@ export default function VendorDetailPage() {
               </div>
               <div className="space-y-3">
                 {shownMenu.map((item) => (
-                  <div key={item.id} className="flex items-center gap-4 rounded-lg border border-gray-100 p-3">
-                    <div className="h-20 w-24 shrink-0 overflow-hidden rounded-lg bg-gray-100">
-                      {item.image_url ? (
-                        <img src={assetUrl(item.image_url)} alt={item.name} className="h-full w-full object-cover" />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center text-xs text-gray-400">No image</div>
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-medium text-gray-900">
-                        {item.name}{" "}
-                        <span className={`ml-2 text-xs ${item.is_veg ? "text-green-600" : "text-red-600"}`}>{item.is_veg ? "● Veg" : "● Non-veg"}</span>
+                  <div key={item.id} className="flex flex-col gap-3 rounded-lg border border-gray-100 p-3 sm:flex-row sm:items-center sm:gap-4">
+                    <div className="flex items-start gap-3 min-w-0 flex-1">
+                      <div className="h-20 w-20 sm:w-24 shrink-0 overflow-hidden rounded-lg bg-gray-100">
+                        <FoodImage src={item.image_url} alt={item.name} />
                       </div>
-                      <div className="text-sm text-gray-500">{item.description || item.category}</div>
-                      <div className="text-sm font-medium text-gray-800 mt-0.5">{formatPaise(item.price_paise)}</div>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-gray-400">
-                        <span>{item.is_available && item.stock_qty > 0 ? `In stock: ${item.stock_qty}` : "Unavailable"}</span>
-                        {item.allergens && <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[11px] text-amber-800">Allergens: {item.allergens}</span>}
+                      <div className="min-w-0 flex-1">
+                        <div className="font-medium text-gray-900">
+                          {item.name}{" "}
+                          <span className={`ml-1.5 text-xs ${item.is_veg ? "text-green-600" : "text-red-600"}`}>{item.is_veg ? "● Veg" : "● Non-veg"}</span>
+                        </div>
+                        <div className="text-xs sm:text-sm text-gray-500 line-clamp-2">{item.description || item.category}</div>
+                        <div className="text-sm font-semibold text-gray-900 mt-1">{formatPaise(item.price_paise)}</div>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-gray-400">
+                          <span>{item.is_available && item.stock_qty > 0 ? `In stock: ${item.stock_qty}` : "Unavailable"}</span>
+                          {item.allergens && <span className="rounded bg-amber-50 px-1.5 py-0.5 text-[11px] text-amber-800">Allergens: {item.allergens}</span>}
+                        </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
                       {cart[item.id] ? (
                         <>
-                          <button className="btn-secondary px-3 py-1" onClick={() => dec(item.id)}>-</button>
-                          <span className="w-6 text-center text-sm">{cart[item.id]}</span>
-                          <button className="btn-secondary px-3 py-1" onClick={() => add(item.id)} disabled={!item.is_available}>+</button>
+                          <button className="btn-secondary px-3 py-1.5" onClick={() => dec(item.id)}>-</button>
+                          <span className="w-6 text-center text-sm font-medium">{cart[item.id]}</span>
+                          <button className="btn-secondary px-3 py-1.5" onClick={() => add(item.id)} disabled={!item.is_available}>+</button>
                         </>
                       ) : (
-                        <button className="btn-primary px-3 py-1.5" onClick={() => add(item.id)} disabled={!item.is_available || item.stock_qty <= 0}>Add</button>
+                        <button className="btn-primary px-4 py-1.5" onClick={() => add(item.id)} disabled={!item.is_available || item.stock_qty <= 0}>Add</button>
                       )}
                     </div>
                   </div>
@@ -154,7 +149,7 @@ export default function VendorDetailPage() {
             )}
           </div>
 
-          <div className="card p-5 h-fit lg:sticky lg:top-24">
+          <div id="cart" className="card p-5 h-fit lg:sticky lg:top-24">
             <h2 className="font-semibold text-ink">Your cart</h2>
             <div className="mt-4 space-y-2">
               {cartItems.map((i) => (
@@ -183,6 +178,15 @@ export default function VendorDetailPage() {
             </div>
           </div>
         </div>
+        {cartItems.length > 0 && (
+          <a
+            href="#cart"
+            className="fixed bottom-16 left-4 right-4 z-20 flex items-center justify-between rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white shadow-orange lg:hidden"
+          >
+            <span>{cartItems.reduce((s, i) => s + i.qty, 0)} item(s) · {formatPaise(total)}</span>
+            <span>Review cart ↓</span>
+          </a>
+        )}
       </AppShell>
     </RequireAuth>
   );

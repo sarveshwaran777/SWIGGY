@@ -9,8 +9,8 @@
   --brand-dark: #d96a0b;
   --brand-soft: #fff6ee;
 }
-html, body { height: 100%; }
-body { background: var(--bg); color: var(--fg); }
+html, body { height: 100%; overflow-x: hidden; }
+body { background: var(--bg); color: var(--fg); -webkit-tap-highlight-color: transparent; }
 
 @keyframes cp-pop {
   0% { transform: translateY(-12px) scale(0.96); opacity: 0; }
