@@ -74,24 +74,29 @@ def user_to_out(user: User, db: Session) -> UserOut:
 def register(payload: UserCreate, db: Session = Depends(get_db)):
     if db.query(User).filter(User.email == payload.email.lower()).first():
         raise HTTPException(status_code=400, detail="Email already registered")
-    if payload.role in ("student", "admin") and not payload.campus_id:
-        raise HTTPException(status_code=400, detail="campus_id is required for students and admins")
     if payload.role == "student":
         if not (payload.phone or "").strip():
             raise HTTPException(status_code=400, detail="Phone number is required for student accounts")
         if not (payload.institute_name or "").strip():
             raise HTTPException(status_code=400, detail="Institute name is required for student accounts")
-    if payload.campus_id:
-        campus = db.get(Campus, payload.campus_id)
+
+    resolved_campus_id = payload.campus_id
+    if resolved_campus_id:
+        campus = db.get(Campus, resolved_campus_id)
         if not campus:
             raise HTTPException(status_code=400, detail="Invalid campus_id")
+    else:
+        default_campus = db.query(Campus).order_by(Campus.id).first()
+        if not default_campus:
+            raise HTTPException(status_code=400, detail="No campus configured")
+        resolved_campus_id = default_campus.id
 
     sid_clean = (payload.student_id_code or "").strip().upper() or None
-    if sid_clean and payload.campus_id:
+    if sid_clean and resolved_campus_id:
         dup_sid = (
             db.query(StudentProfile)
             .join(User, User.id == StudentProfile.user_id)
-            .filter(User.campus_id == payload.campus_id, StudentProfile.student_id_code == sid_clean)
+            .filter(User.campus_id == resolved_campus_id, StudentProfile.student_id_code == sid_clean)
             .first()
         )
         if dup_sid:
@@ -102,7 +107,7 @@ def register(payload: UserCreate, db: Session = Depends(get_db)):
         full_name=payload.full_name.strip(),
         hashed_password=get_password_hash(payload.password),
         role=payload.role,
-        campus_id=payload.campus_id,
+        campus_id=resolved_campus_id,
         phone=payload.phone,
         institute_name=(payload.institute_name or "").strip() or None,
     )
@@ -120,13 +125,10 @@ def register(payload: UserCreate, db: Session = Depends(get_db)):
         ))
 
     if payload.role == "vendor":
-        if not payload.campus_id:
-            db.rollback()
-            raise HTTPException(status_code=400, detail="campus_id is required for vendors")
         if not payload.vendor_name:
             db.rollback()
             raise HTTPException(status_code=400, detail="vendor_name is required for vendor registration")
-        vendor = Vendor(campus_id=payload.campus_id, name=payload.vendor_name.strip(), is_approved=False, is_active=True)
+        vendor = Vendor(campus_id=resolved_campus_id, name=payload.vendor_name.strip(), is_approved=False, is_active=True)
         db.add(vendor)
         db.flush()
         db.add(VendorMember(vendor_id=vendor.id, user_id=user.id, role="owner"))

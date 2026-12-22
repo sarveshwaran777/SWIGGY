@@ -11,18 +11,23 @@ type College = { id: string; name: string; code: string; campuses: Campus[] };
 export default function RegisterPage() {
   const { register } = useAuth();
   const router = useRouter();
-  const [colleges, setColleges] = useState<College[]>([]);
+  const [defaultCampusId, setDefaultCampusId] = useState("");
   const [termsAccepted, setTermsAccepted] = useState(true);
   const [form, setForm] = useState({
     full_name: "", email: "", password: "", role: "student",
-    college_id: "", campus_id: "", phone: "", institute_name: "",
+    phone: "", institute_name: "",
     vendor_name: "", student_id_code: "", department: "", year_of_study: "",
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    apiFetch<College[]>("/colleges").then(setColleges).catch(() => {});
+    apiFetch<College[]>("/colleges")
+      .then((list) => {
+        const firstCampus = list?.[0]?.campuses?.[0]?.id;
+        if (firstCampus) setDefaultCampusId(firstCampus);
+      })
+      .catch(() => {});
     if (typeof window !== "undefined") {
       const r = new URLSearchParams(window.location.search).get("role");
       if (r === "student" || r === "vendor" || r === "admin") {
@@ -30,8 +35,6 @@ export default function RegisterPage() {
       }
     }
   }, []);
-  const selectedCollege = colleges.find((c) => c.id === form.college_id);
-  const campuses = selectedCollege?.campuses || [];
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,9 +49,9 @@ export default function RegisterPage() {
         email: form.email.trim(),
         password: form.password,
         role: form.role,
-        campus_id: form.campus_id || null,
+        campus_id: defaultCampusId || null,
         phone: form.phone.trim() || null,
-        institute_name: form.institute_name.trim() || selectedCollege?.name || null,
+        institute_name: form.institute_name.trim() || null,
       };
       if (form.role === "student") {
         payload.student_id_code = form.student_id_code.trim() || null;
@@ -108,22 +111,6 @@ export default function RegisterPage() {
                 <option value="admin">College Admin</option>
               </select>
             </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className="label">College</label>
-                <select className="input" value={form.college_id} onChange={(e) => { const cid = e.target.value; const col = colleges.find((c) => c.id === cid); setForm((p) => ({ ...p, college_id: cid, campus_id: "", institute_name: col?.name || p.institute_name })); }} required>
-                  <option value="">Select college</option>
-                  {colleges.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="label">Campus</label>
-                <select className="input" value={form.campus_id} onChange={(e) => set("campus_id", e.target.value)} required>
-                  <option value="">Select campus</option>
-                  {campuses.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                </select>
-              </div>
-            </div>
             <div>
               <label className="label">Institute name {form.role === "student" && <span className="text-red-600">*</span>}</label>
               <input className="input" value={form.institute_name} onChange={(e) => set("institute_name", e.target.value)} required={form.role === "student"} placeholder="Your college / institute name" />
@@ -157,7 +144,6 @@ export default function RegisterPage() {
             <button className="btn-primary w-full" disabled={loading}>{loading ? "Creating account..." : "Create account"}</button>
           </form>
           <p className="mt-4 text-sm text-gray-600">Already have an account? <Link href="/login" className="text-brand font-medium hover:underline">Sign in</Link></p>
-          {colleges.length === 0 && <p className="mt-4 text-xs text-amber-700 bg-amber-50 rounded-lg p-3">No colleges found yet. Contact your campus administrator to configure colleges and campuses.</p>}
         </div>
       </div>
     </div>

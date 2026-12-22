@@ -84,6 +84,30 @@ def test_student_registration_requires_phone_and_institute():
     assert "Institute" in r.json()["detail"]
 
 
+def test_student_registration_without_campus_uses_default():
+    email = f"test_{uuid.uuid4().hex[:10]}@campuspass.demo"
+    uid = ""
+    try:
+        r = client.post(
+            "/api/v1/auth/register",
+            json={
+                "email": email,
+                "full_name": "Default Campus Student",
+                "password": "secret123",
+                "role": "student",
+                "phone": "9876543210",
+                "institute_name": "National Institute of Technology",
+            },
+        )
+        assert r.status_code == 200, r.text
+        data = r.json()
+        uid = data["id"]
+        assert data["campus_id"] == _campus_id()
+    finally:
+        if uid:
+            _cleanup_test_student(uid, [])
+
+
 def test_student_cancellation_charges_50_percent():
     headers, uid = _register_student()
     order_ids: list[str] = []
